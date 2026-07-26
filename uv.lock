@@ -1096,7 +1096,7 @@ wheels = [
 
 [[package]]
 name = "webterm"
-version = "0.0.1"
+version = "0.0.2"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
@@ -1121,7 +1121,12 @@ dev = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "black" },
+    { name = "flake8" },
+    { name = "httpx" },
+    { name = "isort" },
     { name = "pytest" },
+    { name = "pytest-asyncio" },
     { name = "pytest-cov" },
 ]
 
@@ -1146,6 +1151,11 @@ provides-extras = ["dev"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "black", specifier = "==26.1.0" },
+    { name = "flake8", specifier = "==7.3.0" },
+    { name = "httpx", specifier = ">=0.27.0" },
+    { name = "isort", specifier = "==7.0.0" },
     { name = "pytest", specifier = ">=9.0.2" },
+    { name = "pytest-asyncio", specifier = ">=0.24.0" },
     { name = "pytest-cov", specifier = ">=7.0.0" },
 ]
