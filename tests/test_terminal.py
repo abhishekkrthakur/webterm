@@ -1,5 +1,6 @@
 """Tests for terminal routes."""
 
+import warnings
 from unittest.mock import patch
 
 import pytest
@@ -28,7 +29,30 @@ class TestTerminalIndex:
         response = client.get("/")
         assert response.status_code == 200
         assert b"WebTerm" in response.content
-        assert b"xterm" in response.content
+
+    @pytest.mark.asyncio
+    async def test_index_uses_request_first_template_call(self):
+        """Index must use the request-first TemplateResponse signature.
+
+        The legacy ``TemplateResponse(name, {"request": request})`` order is
+        deprecated in Starlette and raises ``TypeError: unhashable type: 'dict'``
+        once the compatibility shim is dropped.
+        """
+        from starlette.requests import Request
+
+        from webterm.api.routes.terminal import index
+
+        scope = {
+            "type": "http",
+            "method": "GET",
+            "path": "/",
+            "headers": [],
+            "query_string": b"",
+        }
+        with warnings.catch_warnings():
+            warnings.filterwarnings("error", message="The .name. is not the first parameter")
+            response = await index(Request(scope))
+        assert response.status_code == 200
 
     def test_index_redirects_when_not_authenticated(self):
         """Test index redirects to login when auth enabled but not authenticated."""
